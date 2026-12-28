@@ -36,7 +36,7 @@
     "package:win": "node scripts/package-platform.mjs win --dir"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "@phosphor-icons/react": "^2.1.10",
     "electron-updater": "^6.8.12",
     "jsqr": "1.4.0",
