@@ -1,0 +1,90 @@
+:root[data-theme] { color: var(--foreground); background: var(--app-bg); accent-color: var(--accent); --green: var(--accent); }
+:root[data-theme] :is(.sidebar, .editor-header, .inspector, .tool-group, .source-dialog, .feature-dialog, .feature-header) {
+  background: var(--surface); color: var(--foreground); border-color: var(--line);
+}
+:root[data-theme] .quick-card {
+  background: var(--surface); color: var(--foreground); border-color: transparent;
+}
+:root[data-theme] .source-grid > button {
+  background: var(--surface); color: var(--foreground); border-color: transparent;
+}
+:root[data-theme] :is(.topbar, .toolbar, .editor-footer, .scroll-monitor, .tool-window-error) {
+  background: var(--app-bg); color: var(--foreground);
+}
+:root[data-theme] .quick-window { color: var(--foreground); }
+:root[data-theme] .quick-tab-btn { background: var(--surface-soft); color: var(--foreground); }
+:root[data-theme] .quick-tab-btn:hover { background: var(--surface-hover); }
+:root[data-theme] :is(.local-note, .image-append-zone, .image-icon, .feature-icon, .redaction-sample, .dialog-footer, .scroll-options, .recording-meter, .ocr-result, .stitch-summary, .scroll-live-preview, .recording-target-summary, .region-controls, .capture-countdown, .pin-toolbar, .pin-settings, .pin-notice, .canvas-loading, .canvas-drop-hint) {
+  background: var(--surface-soft); color: var(--foreground); border-color: var(--line);
+}
+:root[data-theme] :is(.brand, .breadcrumb strong, .welcome h1, .feature-strip strong, .inspector-heading, .field-title, .stroke-field, .text-field, .frame-controls label, .image-export-controls label, .color-control, .color-control code, .object-field, .annotation-layers li, .source-search input, .feature-field, .feature-field input, .feature-field select, .recording-target-modes button, .recording-meter time, .ocr-result, .stitch-summary strong, .region-inputs input) {
+  color: var(--foreground);
+}
+:root[data-theme] :is(.brand small, .sidebar-import, .sidebar-import kbd, .capture-modes button, .capture-modes button span, .history-title, .sidebar-caption, .history-empty, .history-empty span, .history-open, .history-details > span, .history-delete, .local-note p, .sidebar-footer, .sidebar-footer > span:last-child, .breadcrumb, .breadcrumb > span, .topbar-meta, .desktop-mask-setting, .local-badge, .eyebrow, .welcome-copy > p, .welcome-hint, .feature-strip p, .editor-title p, .tool, .tool kbd, .undo-group button, .inspector-heading kbd, .inspector-copy, .stroke-field > span, .inspector-tip, .inspector-tip h3, .inspector-tip p, .crop-fields label, .crop-fields label span, .inspector-footnote, .redaction-sample strong, .redaction-sample small, .editor-footer, .dialog-header p, .icon-button, .source-grid > button > span, .source-grid small, .sources-loading, .feature-description, .source-search, .source-count, .source-hint, .source-empty, .scroll-steps, .scroll-source-name, .scroll-flow-hint, .scroll-region-tools, .scroll-stage-heading p, .scroll-options summary, .scroll-options p, .audio-options p, .record-preview > p, .recording-history h3, .recording-history button, .recording-history button span, .ocr-progress, .scroll-region-fields label, .quick-setting, .quick-setting small, .text-preset-list small, .scroll-fixed-tools > p, .image-stack-controls small, .image-append-zone > span, .desktop-shortcut-status, .recording-target-summary span, .recording-control-hint, .quick-count, .quick-card-name, .capture-settings p, .capture-countdown small) {
+  color: var(--secondary-text);
+}
+:root[data-theme] :is(.secondary, .history-filters button, .color-control button, .frame-presets button, .saved-frame-presets button, .object-order-actions button, .object-moves button, .image-stack-controls button, .feature-tabs button, .annotation-layers button, .recording-target-modes button) {
+  background: var(--surface); color: var(--foreground); border-color: transparent;
+}
+:root[data-theme] .source-search { background: var(--surface); color: var(--foreground); border-color: var(--control-border); }
+:root[data-theme] .quick-window button:not(.quick-card-overlay button) { background: transparent; color: var(--secondary-text); border-color: transparent; }
+:root[data-theme] .quick-footer-bar button { color: var(--secondary-text); }
+:root[data-theme] .quick-inline-notice { color: var(--success-text); }
+:root[data-theme] .quick-inline-notice.error { color: var(--error-text); }
+:root[data-theme] :is(.annotation-layers .annotation-select, .sidebar-import, .capture-modes button, .history-open) { background: transparent; }
+:root[data-theme] :is(.secondary, .sidebar-import, .capture-modes button, .history-filters button, .color-control button, .frame-presets button, .saved-frame-presets button, .object-order-actions button, .object-moves button, .image-stack-controls button, .feature-tabs button, .quick-window button:not(.quick-card-overlay button), .icon-button, .tool, .undo-group button, .pin-toolbar button, .recording-target-modes button, .source-grid > button):hover:not(:disabled),
+:root[data-theme] .history-item:hover { background: var(--surface-hover); }
+:root[data-theme] .quick-card { background: var(--surface); }
+:root[data-theme] .quick-card-media img { background: var(--surface-soft); }
+:root[data-theme] :is(.history-filters button[aria-pressed="true"], .history-item.selected, .tool.active, .feature-tabs button[aria-selected="true"], .source-grid > button.chosen, .annotation-layers .annotation-select[aria-pressed="true"], .image-layout-list button[aria-pressed="true"], .document-flip-controls button[aria-pressed="true"], .timeline-segments [aria-pressed="true"], .pin-toolbar button[aria-pressed="true"]) {
+  color: var(--accent-ink); background: var(--selected-bg); border-color: var(--accent);
+}
+:root[data-theme] :is(.color-palette-list button[aria-pressed="true"], .frame-presets button[aria-pressed="true"], .saved-frame-presets button[aria-pressed="true"]) {
+  border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent);
+}
+:root[data-theme] :is(.primary, .brand-mark) { background: var(--action-bg); color: var(--text-on-accent); }
+:root[data-theme] .primary:hover:not(:disabled) { background: var(--action-hover); color: var(--text-on-accent); }
+:root[data-theme] :is(select, textarea:not(.inline-text-editor), input:is([type="number"], [type="text"], [type="search"], [type="color"], [type="url"]), input:not([type])) {
+  color: var(--foreground); background: var(--surface); border-color: var(--control-border);
+}
+:root[data-theme] :is(.color-options button, .preset-swatch, .color-palette-list button > span, .crop-fields label > div) { border-color: var(--control-border); }
+:root[data-theme] :is(.count, .inspector-heading kbd, .history-recording-icon) { background: var(--surface-soft); color: var(--secondary-text); }
+:root[data-theme] :is(.notice.error, .feature-error, .source-error, .history-read-error, .quick-notice.error, .appearance-error, .appearance-window-warning) {
+  background: var(--error-bg); color: var(--error-text); border-color: var(--error-text);
+}
+:root[data-theme] :is(.color-control-error, .frame-error, .desktop-shortcut-status[role="alert"], .pin-notice[role="alert"], .region-controls [role="alert"], .region-magnifier [role="alert"], .capture-countdown [role="alert"]) { color: var(--error-text); }
+:root[data-theme] input[aria-invalid="true"] { border-color: var(--error-text); }
+:root[data-theme] :is(.notice.success, .feature-success, .quick-notice:not(.error)) { background: var(--success-bg); color: var(--success-text); border-color: var(--success-text); }
+:root[data-theme] .history-delete:hover:not(:disabled) { background: var(--error-bg); color: var(--error-text); }
+:root[data-theme] .annotation-layers button:not(.annotation-select) { color: var(--error-text); }
+:root[data-theme] :is(.breadcrumb .unsaved, .history-retention-preview) { background: var(--warning-bg); color: var(--warning-text); border-color: var(--warning-text); }
+:root[data-theme] :is(.scroll-steps li[aria-current="step"], .color-palette summary) { color: var(--accent-ink); }
+:root[data-theme] .scroll-steps li[data-complete="true"] > span { background: var(--selected-bg); color: var(--accent-ink); border-color: var(--accent); }
+:root[data-theme] .scroll-steps li[aria-current="step"] > span { background: var(--action-bg); color: var(--text-on-accent); border-color: var(--action-bg); }
+:root[data-theme] .canvas-stage { background-color: var(--stage-bg); }
+:root[data-theme] .inline-text-editor::placeholder { color: var(--secondary-text); }
+:root[data-theme] :is(.region-selection > span) { color: var(--foreground); background: var(--surface); }
+:root[data-theme] :is(.source-dialog, .feature-dialog)::backdrop { background: #07100cd9; }
+:root[data-theme] :is(button, a, input, textarea, select, summary):focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.appearance-controls { margin: 0 5px 10px; font-size: 11px; }
+.appearance-controls label { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--foreground); }
+.appearance-controls select { min-width: 104px; max-width: 65%; font: inherit; border: 1px solid var(--control-border); border-radius: 5px; padding: 6px; }
+.appearance-controls p { margin: 6px 0; line-height: 1.6; overflow-wrap: anywhere; }
+.appearance-error { margin-top: 8px; padding: 8px; border-radius: 5px; }
+.appearance-error button { padding: 5px; border: 1px solid currentColor; border-radius: 4px; color: inherit; background: transparent; font-size: inherit; }
+.appearance-window-warning { position: fixed; z-index: 10; top: 0; left: 0; right: 0; padding: 8px; max-height: 30vh; overflow: auto; font-size: 11px; overflow-wrap: anywhere; }
+
+:root[data-theme] .speed-presets button[aria-pressed="true"], :root[data-theme] .geometry-presets button[aria-pressed="true"], :root[data-theme] .loop-presets button[aria-pressed="true"], :root[data-theme] .reverse-toggle button[aria-pressed="true"] { color: var(--accent-ink); background: var(--selected-bg); border-color: var(--accent); }
+
+:root[data-theme] .shortcut-rows { background: var(--line); border-color: var(--line); }
+:root[data-theme] .shortcut-row { background: var(--surface); color: var(--foreground); }
+:root[data-theme] :is(.shortcut-row-text > span, .shortcut-empty) { color: var(--secondary-text); }
+:root[data-theme] .shortcut-row-text em { background: var(--surface-soft); color: var(--secondary-text); }
+:root[data-theme] .shortcut-row-note.warning { color: var(--warning-text); }
+:root[data-theme] .shortcut-row-note.error { color: var(--error-text); }
+:root[data-theme] .shortcut-recorder { background: var(--surface-soft); color: var(--foreground); border-color: var(--control-border); }
+:root[data-theme] .shortcut-recorder:hover:not(:disabled) { background: var(--surface-hover); }
+:root[data-theme] .shortcut-recorder.capturing { background: var(--selected-bg); border-color: var(--accent); box-shadow: 0 0 0 3px #70dec633; }
+:root[data-theme] .shortcut-keys kbd { background: var(--surface); color: var(--foreground); border-color: var(--hairline); }
+:root[data-theme] .shortcut-capturing { color: var(--accent); }
+:root[data-theme] .shortcut-clear:hover:not(:disabled) { background: var(--error-bg); color: var(--error-text); }

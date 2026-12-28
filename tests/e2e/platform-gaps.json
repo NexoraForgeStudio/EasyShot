@@ -1,0 +1,6 @@
+{
+  "_policy": "A file is withheld only when the platform makes it mechanically impossible to run. Surfaces a platform lacks are already skipped by the specs' own test.skip, and a file that still fails is re-anchoring work that stays in the run, so a green subset means every test this host can honestly run is green. scripts/e2e-subset.mjs additionally filters windows-* to Windows. Linux has no supported host yet; its empty list is not a support claim.",
+  "win32": [],
+  "darwin": [],
+  "linux": []
+}

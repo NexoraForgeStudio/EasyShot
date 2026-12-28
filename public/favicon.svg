@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+  <title>EasyShot</title>
+  <rect x="1.5" y="1.5" width="21" height="21" rx="5.2" fill="#F4F5F8" stroke="#C9CED8" stroke-width="1" />
+  <path d="M 5.2 9.2 V 6.8 C 5.2 5.9 5.9 5.2 6.8 5.2 H 9.2 M 14.8 5.2 H 17.2 C 18.1 5.2 18.8 5.9 18.8 6.8 V 9.2 M 5.2 14.8 V 17.2 C 5.2 18.1 5.9 18.8 6.8 18.8 H 9.2 M 14.8 18.8 H 17.2 C 18.1 18.8 18.8 18.1 18.8 17.2 V 14.8" fill="none" stroke="#1D1D1F" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="12" cy="12" r="4.1" fill="none" stroke="#1D1D1F" stroke-width="1.85" />
+  <circle cx="12" cy="12" r="1.55" fill="#1D1D1F" />
+</svg>

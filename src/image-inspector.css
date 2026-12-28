@@ -1,0 +1,165 @@
+/* Shared rail for image tools, layout and annotation properties. */
+.editor-body > .inspector {
+  --field-fill: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --selection: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  padding: 0 14px 16px;
+  font-variant-numeric: tabular-nums;
+  scroll-padding-top: 54px;
+}
+.inspector :is(.inspector-heading, .inspector-bg-heading) {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: 46px;
+  align-items: center;
+  margin: 0 -14px 14px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--surface);
+}
+.inspector .inspector-bg-heading :is(h2, button) { margin: 0; }
+.inspector .inspector-bg-heading h2 { font-size: 13px; color: var(--text); }
+.inspector .inspector-heading > svg, .inspector summary > svg { color: var(--accent-ink); flex: none; }
+.inspector .inspector-disclosure {
+  margin: 12px 0 0;
+  padding: 0;
+}
+.inspector .inspector-disclosure > summary {
+  justify-content: flex-start;
+  gap: 7px;
+  min-height: 40px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.inspector summary h2 { margin: 0; font: inherit; }
+.inspector .inspector-disclosure > summary::after { margin-left: auto; font-size: 16px; }
+.inspector .inspector-disclosure > summary:hover { color: var(--accent-ink); }
+.inspector .inspector-disclosure > :not(summary) { margin: 0; }
+.inspector .inspector-heading + .document-flip-controls { padding-top: 0; border: 0; }
+.inspector .document-flip-controls > h2,
+.inspector .inspector-section-heading .field-title { font-size: 12px; font-weight: 600; color: var(--text); }
+.inspector .document-flip-controls .object-moves button {
+  gap: 4px;
+  padding: 8px 2px;
+  font-size: 10px;
+  line-height: 1.3;
+}
+:root[data-theme] .inspector :is(.object-moves, .object-order-actions, .image-stack-controls) button:not([aria-pressed=true]):not(:hover),
+:root[data-theme] .inspector .button.secondary.full {
+  background: var(--field-fill);
+  border: 1px solid var(--hairline);
+  border-radius: 7px;
+  color: var(--text);
+  box-shadow: none;
+}
+:root[data-theme] .inspector .button.secondary.full {
+  padding: 6px;
+  white-space: normal;
+  height: auto;
+  font-size: 11px;
+  font-weight: 500;
+}
+:root[data-theme] .inspector .button.secondary.full:hover:enabled,
+:root[data-theme] .inspector .object-moves button[aria-pressed=true] {
+  background: var(--selection);
+  color: var(--accent-ink);
+  border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+:root[data-theme] .inspector :is(.image-export-controls, .frame-controls, .object-controls, .image-layout-controls)
+:is(input[type=number], input[type=text], textarea, select):not(.compact-accessible-text) {
+  background-color: var(--field-fill);
+  color: var(--text);
+  border: 1px solid var(--hairline);
+  border-radius: 7px;
+  font-size: 12px;
+  box-shadow: none;
+}
+:root[data-theme] .inspector :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+:root[data-theme] .inspector .image-export-controls input[aria-invalid=true] { border-color: var(--danger); }
+.inspector .image-export-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.inspector .image-export-controls label,
+.inspector .image-export-controls .frame-numbers label,
+.inspector .image-export-controls p { margin: 0; }
+.inspector .image-export-controls .frame-error:empty { display: none; }
+.inspector .export-format-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: -5px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.inspector .image-export-controls .export-ratio { gap: 7px; cursor: pointer; }
+.inspector input[type=checkbox] { width: 14px; height: 14px; margin: 0; accent-color: var(--accent); }
+.inspector .annotation-layers li { padding: 3px 5px; }
+.inspector .annotation-layers li:hover { background: var(--field-fill); }
+.inspector .annotation-layers li:has(:checked) { background: var(--selection); }
+:root[data-theme] .inspector .annotation-layers .annotation-select {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: transparent;
+  box-shadow: none;
+}
+.inspector .annotation-select svg { flex: none; }
+
+/* Keep related transforms together even when the labels wrap. */
+.inspector .inspector-property-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+.inspector .inspector-property-row .object-field {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.inspector .inspector-property-row .inspector-input-with-unit { grid-template-columns: minmax(0, 1fr) auto; }
+.inspector .inspector-property-row input[type=number] { width: 100%; }
+.inspector fieldset.object-controls {
+  margin: 16px 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+  gap: 8px;
+}
+.inspector fieldset.object-controls legend {
+  width: 100%;
+  padding: 12px 0 0;
+  margin-bottom: 8px;
+  border-top: 1px solid var(--hairline);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+.inspector .image-text-presets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.inspector .image-text-presets > :is(label, p, .button, .text-preset-list) { margin: 0; }
+.inspector .image-text-presets .text-preset-list:empty { display: none; }
+.inspector > .quick-setting { margin: 10px 0 14px; }
+:root[data-theme] .inspector .button.secondary.full.inspector-delete-button {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: transparent;
+}
+:root[data-theme] .inspector .button.secondary.full.inspector-delete-button:hover:enabled {
+  background: color-mix(in srgb, var(--danger) 16%, var(--surface));
+}
+.inspector .inspector-disclosure + .document-flip-controls {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--hairline);
+}

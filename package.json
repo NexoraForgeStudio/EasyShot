@@ -1,0 +1,223 @@
+{
+  "name": "easyshot",
+  "version": "1.0.11",
+  "private": true,
+  "type": "module",
+  "description": "Local-first desktop screenshot capture and annotation",
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev": "npm run build && node scripts/sign-dev-app.mjs && electron .",
+    "start": "node scripts/sign-dev-app.mjs && electron .",
+    "sign:dev": "node scripts/sign-dev-app.mjs",
+    "setup:windows": "node scripts/setup-windows.mjs",
+    "build:ffmpeg": "node scripts/build-ffmpeg.mjs",
+    "build:icons": "node scripts/build-icons.mjs",
+    "build:input": "node scripts/build-input.mjs",
+    "build": "node scripts/check-ffmpeg.mjs && node scripts/build-input.mjs && npm run typecheck && vite build && tsc -p tsconfig.electron.json && esbuild electron/preload.ts --bundle --platform=node --external:electron --format=cjs --outfile=dist-electron/preload.cjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "test:windows": "node --test tests/platform-packaging.test.ts tests/recording-clipboard.test.ts tests/permissions.test.ts tests/screen-permission.test.ts tests/windows-build.test.ts tests/windows-native.test.ts tests/conversion.test.ts tests/recording-render.test.ts tests/recording-elements.test.ts tests/recording-text.test.ts tests/inbox.test.ts tests/inbox-watcher.test.ts tests/windows-inbox.test.ts tests/settings-bundle.test.ts tests/recording-screen.test.ts tests/windows-desktop-geometry.test.ts tests/windows-screen-preview.test.ts tests/recordings.test.ts tests/windows-export-rate.test.ts tests/windows-live-guard.test.ts tests/ocr-service.test.ts tests/windows-ocr.test.ts tests/scroll-input.test.ts tests/window-frames.test.ts tests/windows-window-worker.test.ts tests/scroll.test.ts tests/auto-scroll.test.ts tests/manual-scroll.test.ts tests/directional-scroll.test.ts tests/fixed-scroll.test.ts tests/recording-reverse.test.ts tests/recording-speed.test.ts tests/recording-geometry.test.ts tests/recording-compound-render.test.ts tests/recording-noise.test.ts tests/recording-motion-blur.test.ts tests/recording-mp3.test.ts tests/shortcut-preferences.test.ts tests/app-preferences.test.ts tests/recognition-preferences.test.ts tests/history-preferences.test.ts tests/quick-access.test.ts tests/recording-projects.test.ts tests/text-presets.test.ts",
+    "test:e2e:windows": "playwright test tests/e2e/windows-startup.spec.ts tests/e2e/windows-inbox.spec.ts tests/e2e/windows-desktop.spec.ts tests/e2e/windows-recording.spec.ts tests/e2e/windows-ocr.spec.ts tests/e2e/windows-window-frames.spec.ts tests/e2e/windows-scroll-ui.spec.ts tests/e2e/windows-complex-scroll.spec.ts",
+    "test:e2e:windows:live": "node scripts/test-windows-live.mjs --allow-live-window",
+    "test:e2e:windows:live-screen": "node scripts/test-windows-live.mjs --allow-primary-screen",
+    "test:e2e:windows:live-drawing": "node scripts/test-windows-live.mjs --allow-primary-drawing",
+    "test:e2e:windows:live-scroll": "node scripts/test-windows-live-scroll.mjs --allow-owned-window-scroll",
+    "test:e2e:windows:live-stitch": "node scripts/test-windows-live-stitch.mjs --allow-owned-window-stitch",
+    "test:e2e:windows:live-scroll-ui": "node scripts/test-windows-live-scroll-ui.mjs --allow-primary-scroll-ui",
+    "test:e2e:windows:live-complex-scroll": "node scripts/test-windows-live-complex-scroll.mjs --allow-owned-complex-scroll",
+    "test:e2e:mac:live": "EASYSHOT_LIVE_MAC_RECORDING=1 playwright test tests/e2e/recording-live-mac.spec.ts",
+    "test:e2e": "playwright test",
+    "test:e2e:subset": "node scripts/e2e-subset.mjs",
+    "package": "npm run build && npm run build:icons && electron-builder --dir",
+    "dist:mac": "npm run build && npm run build:icons && electron-builder --mac dmg zip --publish never",
+    "dist:win": "node scripts/package-platform.mjs win",
+    "dist:linux": "npm run build && npm run build:icons && electron-builder --linux AppImage",
+    "package:mac": "npm run build && npm run build:icons && electron-builder --mac --dir",
+    "package:win": "node scripts/package-platform.mjs win --dir"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@phosphor-icons/react": "^2.1.10",
+    "electron-updater": "^6.8.12",
+    "jsqr": "1.4.0",
+    "mediabunny": "1.66.8",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "zod": "^4.6.7",
+    "zxing-wasm": "3.1.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.0",
+    "@types/node": "^26.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "electron": "44.11.6",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.28.0",
+    "qrcode": "1.5.4",
+    "typescript": "^6.0.0",
+    "vite": "^8.3.8"
+  },
+  "overrides": {
+    "minimatch@9.0.9": "11.0.23",
+    "minimatch@10.2.6": "11.0.23",
+    "semver@~7.7.3": "7.8.6",
+    "tar@^7": "8.2.1"
+  },
+  "build": {
+    "beforePack": "scripts/check-package.mjs",
+    "appId": "com.easyshot.desktop",
+    "productName": "EasyShot",
+    "icon": "build/icon",
+    "publish": null,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/studio-identity.py",
+      "dist/**",
+      "dist-electron/**",
+      "!dist-electron/ocr-data/**",
+      "!**/*.{safetensors,pt,pth,onnx,gguf,ckpt}",
+      "!**/{.venv,site-packages,__pycache__,.ollama}/**",
+      "!**/*.map",
+      "!**/*.pdb",
+      "!**/*.swift",
+      "!**/*.cs",
+      "!**/*.csproj",
+      "!**/*.exe",
+      "!**/*.dll",
+      "!**/*.dylib",
+      "!**/*.icns",
+      "!**/win32-*/**",
+      "!**/darwin-*/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/**"
+    ],
+    "mac": {
+      "icon": "build/icon.icns",
+      "identity": null,
+      "hardenedRuntime": true,
+      "entitlements": "native/entitlements.mac.plist",
+      "entitlementsInherit": "native/entitlements.mac.plist",
+      "category": "public.app-category.productivity",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "EasyShot uses your microphone only when you enable microphone recording.",
+        "NSCameraUsageDescription": "EasyShot uses your camera only when you enable picture-in-picture or camera-only recording.",
+        "NSAudioCaptureUsageDescription": "EasyShot records system audio only when you enable system audio recording."
+      },
+      "target": [
+        "dir"
+      ],
+      "extraResources": [
+        {
+          "filter": [
+            "easyshot-input",
+            "easyshot-desktop",
+            "easyshot-recording-screen",
+            "easyshot-scroll-frames",
+            "easyshot-ocr",
+            "ocr-warmup.png",
+            "build.json"
+          ],
+          "from": "vendor/input/darwin-${arch}",
+          "to": "input"
+        },
+        {
+          "filter": [
+            "ffmpeg",
+            "ffprobe",
+            "*.dylib",
+            "build.json",
+            "COPYING.LGPLv2.1",
+            "LICENSE.md",
+            "libmp3lame-LICENSE",
+            "ffmpeg-*.tar.xz",
+            "lame-*.tar.gz"
+          ],
+          "from": "vendor/ffmpeg/darwin-${arch}",
+          "to": "ffmpeg"
+        },
+        {
+          "to": "ffmpeg/build-ffmpeg.mjs",
+          "from": "scripts/build-ffmpeg.mjs"
+        },
+        {
+          "from": "build/notices",
+          "to": "licenses"
+        }
+      ]
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis"
+      ],
+      "extraResources": [
+        {
+          "filter": [
+            "easyshot-win.exe",
+            "easyshot-ocr.exe",
+            "ocr-warmup.png",
+            "*.dll",
+            "build.json"
+          ],
+          "from": "vendor/input/win32-${arch}",
+          "to": "input"
+        },
+        {
+          "filter": [
+            "ffmpeg.exe",
+            "ffprobe.exe",
+            "*.dll",
+            "COPYING.LGPLv2.1",
+            "LICENSE.md",
+            "libmp3lame-LICENSE",
+            "zlib-LICENSE",
+            "build.json",
+            "configure.txt",
+            "ffmpeg-*.tar.xz",
+            "lame-*.tar.gz"
+          ],
+          "from": "vendor/ffmpeg/win32-${arch}",
+          "to": "ffmpeg"
+        },
+        {
+          "from": "build/notices",
+          "to": "licenses"
+        },
+        {
+          "from": "scripts/build-ffmpeg.mjs",
+          "to": "ffmpeg/build-ffmpeg.mjs"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "include": "scripts/installer.nsh",
+      "installerLanguages": [
+        "en_US",
+        "zh_CN"
+      ],
+      "language": "2052"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage"
+      ],
+      "category": "Graphics"
+    },
+    "afterPack": "scripts/check-package-resources.mjs"
+  },
+  "license": "GPL-3.0-only"
+}

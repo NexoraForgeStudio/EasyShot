@@ -1,0 +1,71 @@
+name: Desktop checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 26
+          cache: npm
+      - if: runner.os == 'Windows'
+        uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5
+        with:
+          dotnet-version: 8.0.x
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - if: runner.os == 'Windows'
+        run: npm run build:input
+      - if: runner.os == 'Windows'
+        id: media
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: vendor/ffmpeg/win32-x64
+          key: windows-x64-media-${{ hashFiles('scripts/build-ffmpeg.mjs') }}
+      - if: runner.os == 'Windows' && steps.media.outputs.cache-hit != 'true'
+        uses: msys2/setup-msys2@44f5200f40cc9c28b5d3fdc83540783f92d61f5e # v2
+        with:
+          msystem: MINGW64
+          location: C:\tools
+          install: >-
+            base-devel make diffutils tar gzip xz nasm
+            mingw-w64-x86_64-gcc mingw-w64-x86_64-zlib
+            mingw-w64-x86_64-pkgconf
+      - if: runner.os == 'macOS'
+        run: npm run build:ffmpeg
+      - if: runner.os == 'Windows'
+        run: npm run setup:windows
+        env:
+          MSYS2_ROOT: C:\tools\msys64
+      - if: runner.os == 'Windows' && steps.media.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: vendor/ffmpeg/win32-x64
+          key: ${{ steps.media.outputs.cache-primary-key }}
+      - if: runner.os == 'macOS'
+        run: npm run package:mac
+      - if: runner.os == 'Windows'
+        run: npm run package:win
+      - if: runner.os == 'macOS'
+        run: npm test
+      - if: runner.os == 'Windows'
+        run: npm run test:windows
