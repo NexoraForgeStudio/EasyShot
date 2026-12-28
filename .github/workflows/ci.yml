@@ -57,7 +57,7 @@ jobs:
         env:
           MSYS2_ROOT: C:\tools\msys64
       - if: runner.os == 'Windows' && steps.media.outputs.cache-hit != 'true' && github.ref == 'refs/heads/main'
-        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: vendor/ffmpeg/win32-x64
           key: ${{ steps.media.outputs.cache-primary-key }}
